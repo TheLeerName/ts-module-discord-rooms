@@ -47,7 +47,7 @@ export class RoomStateManager extends Map<string, RoomState> {
 	}
 	/** **NOTE:** this method will set {@link Module.data.needsSave} to `true` */
 	unset(room: RoomState, reason?: string) {
-		Module.log.warn(`Guild was disabled`, {causedBy: reason ?? `"rooms.get('${room.voiceChannelID}')" was unset`, args: {
+		Module.log.warn(`Room was disabled`, {causedBy: reason ?? `"rooms.get('${room.voiceChannelID}')" was unset`, args: {
 			guild: this.state.getGuildName(),
 			roomOwner: room.getOwnerName(),
 			roomVoiceChannelName: room.getVoiceChannelName(),

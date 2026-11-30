@@ -14,8 +14,9 @@ import {
 	Partials,
 } from "discord.js";
 
+export const DISCORD_MODULE_NAME = "discord" as const;
+
 export class Module {
-	readonly initializeBefore = ["discord"];
 	readonly name = "discord-rooms" as const;
 	readonly data: Data;
 	readonly log: Core.ModuleLogFunctions;
@@ -29,26 +30,33 @@ export class Module {
 
 	readonly permissionsOwner: PermissionOverwriteOptions = {ViewChannel: true, ManageChannels: true, ManageRoles: true, ManageMessages: true, PinMessages: true, BypassSlowmode: true, ManageThreads: true, MuteMembers: true, DeafenMembers: true, MoveMembers: true};
 
-	async initialize() {
+	constructor() {
 		//throw new Error("nope.");
 
-		const discord = Core.default.modules.getInstance<DiscordModule>("discord");
-		if (discord == null) return;
+		Core.default.modules.setReadonlyFields(this, {core: Core.default});
+		this.core.modules.instances.delete(this);
+		this.core.modules.onInitialize<DiscordModule>(this, DISCORD_MODULE_NAME, "before", module => this.beforeDiscordInitialize(module));
+	}
 
-		Core.default.modules.setReadonlyFields(this, {
+	protected beforeDiscordInitialize(discord: DiscordModule) {
+		this.core.modules.setReadonlyFields(this, {
 			data: new Data(this),
-			core: Core.default,
-			log: Core.default.log.makeFunctions(this.name),
+			core: this.core,
+			log: this.core.log.makeFunctions(this.name),
 			discord,
 			guilds: new GuildStateManager(),
 		});
 		this.data.initialize();
 
 		this.discord
-			.addPermissions(PermissionFlagsBits.Administrator) // bot cant give room owners ManageRoles in rooms, so it works only with this
-			.addPartials(Partials.Channel)
-			.addIntents(GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates)
+			.on("clientCreation", d => d
+				.addPermissions(PermissionFlagsBits.Administrator) // bot cant give room owners ManageRoles in rooms, so it works only with this
+				.addPartials(Partials.Channel)
+				.addIntents(GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates)
+			)
 			.once("afterClientCreation", () => this.afterDiscordClientCreation());
+
+		this.core.modules.instances.add(this);
 	}
 
 	protected afterDiscordClientCreation() {
