@@ -62,7 +62,7 @@ export class GuildState {
 	/** **NOTE:** this method may set {@link Module.data.needsSave} to `true` */
 	async setCategoryChannelFromFetch() {
 		if (this.categoryChannelID != null) {
-			this.categoryChannel = (await Module.discord.fetchChannelWithNotFoundHandling(this.guild!, this.categoryChannelID!) ?? undefined) as typeof this.categoryChannel;
+			this.categoryChannel = (await Module.discord.fetchGuildChannel(this.guild!, this.categoryChannelID!) ?? undefined) as typeof this.categoryChannel;
 			if (this.categoryChannel == null) {
 				Module.log.warn(`Guild was disabled`, {causedBy: `"categoryChannel" was unset`, args: {
 					guild: this.getGuildName(),
@@ -89,7 +89,7 @@ export class GuildState {
 	/** **NOTE:** this method may set {@link Module.data.needsSave} to `true` */
 	async setCreateRoomChannelFromFetch() {
 		if (this.createRoomChannelID != null) {
-			this.createRoomChannel = (await Module.discord.fetchChannelWithNotFoundHandling(this.guild!, this.createRoomChannelID!) ?? undefined) as typeof this.createRoomChannel;
+			this.createRoomChannel = (await Module.discord.fetchGuildChannel(this.guild!, this.createRoomChannelID!) ?? undefined) as typeof this.createRoomChannel;
 			if (this.createRoomChannel == null) {
 				Module.log.warn(`Guild was disabled`, {causedBy: `"createRoomChannel" was unset`, args: {
 					guild: this.getGuildName(),

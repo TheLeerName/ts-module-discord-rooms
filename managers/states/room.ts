@@ -40,7 +40,7 @@ export class RoomState {
 	}
 	/** **NOTE:** this method will set {@link Module.data.needsSave} to `true` */
 	async setVoiceChannelFromFetch() {
-		this.voiceChannel = (await Module.discord.fetchChannelWithNotFoundHandling(this.manager.state.guild!, this.voiceChannelID) ?? undefined) as typeof this.voiceChannel;
+		this.voiceChannel = (await Module.discord.fetchGuildChannel(this.manager.state.guild!, this.voiceChannelID) ?? undefined) as typeof this.voiceChannel;
 		if (this.voiceChannel == null)
 			this.manager.unset(this);
 	}

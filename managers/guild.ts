@@ -7,10 +7,8 @@ import {
 
 import type {
 	Guild,
-	CategoryChannel,
 	DMChannel,
 	NonThreadGuildBasedChannel,
-	VoiceBasedChannel,
 	VoiceState,
 } from "discord.js";
 
