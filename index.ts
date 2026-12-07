@@ -18,6 +18,7 @@ export const DISCORD_MODULE_NAME = "discord" as const;
 
 export class Module {
 	readonly name = "discord-rooms" as const;
+	readonly doNotAutoAdd = true;
 	readonly data: Data;
 	readonly log: Core.ModuleLogFunctions;
 	readonly core: Core.Core;
@@ -34,7 +35,6 @@ export class Module {
 		//throw new Error("nope.");
 
 		Core.default.modules.setReadonlyFields(this, {core: Core.default});
-		this.core.modules.instances.delete(this);
 		this.core.modules.onInitialize<DiscordModule>(this, DISCORD_MODULE_NAME, "before", module => this.beforeDiscordInitialize(module));
 	}
 
