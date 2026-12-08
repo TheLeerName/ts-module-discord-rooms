@@ -57,15 +57,15 @@ export default () => Module.discord.slashCommands.make("rooms-change-guild-setti
 		]});
 		Module.log.info(`Command ${interaction.commandName} success`, {args});
 	}
-	catch(error) {
+	catch(causedBy) {
 		await interaction.editReply({embeds: [new EmbedBuilder()
 			.setTitle(`:x: Ошибка!`)
-			.setDescription(`\`\`\`\n${error instanceof Error ? error.message : error}\n\`\`\``)
+			.setDescription(`\`\`\`\n${Module.core.errorToString(causedBy)}\n\`\`\``)
 			.setColor("#dd2e44")
 			.setFooter({text: `Время обработки: ${Module.core.humanizeDuration(Date.now() - start)}`})
 		]});
 
-		Module.log.error(`Command ${interaction.commandName} failed`, {error, args});
+		Module.log.error(`Command ${interaction.commandName} failed`, {causedBy, args});
 	}
 });
 c.addStringOption(option => option
